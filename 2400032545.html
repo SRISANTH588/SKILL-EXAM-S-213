@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>KL University Store</title>
+    <script src="https://unpkg.com/react@18/umd/react.development.js" crossorigin></script>
+    <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js" crossorigin></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+
+    <style>
+      body {
+        font-family: sans-serif;
+        text-align: center;
+        padding: 20px;
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        gap: 20px;
+        margin-top: 20px;
+      }
+      .card {
+        border: 1px solid #ccc;
+        border-radius: 10px;
+        padding: 15px;
+        background: #f9f9f9;
+        cursor: pointer;
+        box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+        transition: 0.2s;
+      }
+      .card:hover {
+        transform: scale(1.03);
+      }
+      .overlay {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0, 0, 0, 0.6);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+      }
+      .popup {
+        background: #fff;
+        padding: 20px;
+        border-radius: 12px;
+        width: 320px;
+        text-align: center;
+        position: relative;
+      }
+      .popup img {
+        width: 100%;
+        border-radius: 8px;
+        margin-bottom: 10px;
+      }
+      .close {
+        position: absolute;
+        top: 10px;
+        right: 10px;
+        background: none;
+        border: none;
+        font-size: 18px;
+        cursor: pointer;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="root"></div>
+
+    <script type="text/babel">
+      const { useState } = React;
+
+      function ProductList() {
+        const [selected, setSelected] = useState(null);
+
+        const products = [
+          {
+            id: 1,
+            name: "KL Hoodie",
+            price: "₹899",
+            short: "Men's cotton hoodie",
+            full: "Official KL University men's hoodie made from premium cotton blend, perfect for casual wear.",
+            img: "https://images.unsplash.com/photo-1618354690737-2e8e1f867fbf?auto=format&fit=crop&w=500&q=80", // hoodie (men)
+          },
+          {
+            id: 2,
+            name: "KL Men's Backpack",
+            price: "₹749",
+            short: "Durable black backpack",
+            full: "Spacious and stylish men's backpack with padded straps, ideal for college or travel.",
+            img: "https://images.unsplash.com/photo-1617112020993-c7c67c9c9e5a?auto=format&fit=crop&w=500&q=80", // men's backpack
+          },
+          {
+            id: 3,
+            name: "KL Mug",
+            price: "₹299",
+            short: "Ceramic coffee mug",
+            full: "Official KL University ceramic mug with glossy finish and printed logo.",
+            img: "https://images.unsplash.com/photo-1526170375885-4d8ecf77b99f?auto=format&fit=crop&w=500&q=80",
+          },
+        ];
+
+        return (
+          <div>
+            <h2>🛍️ KL University Store</h2>
+            <div className="grid">
+              {products.map((p) => (
+                <div key={p.id} className="card" onClick={() => setSelected(p)}>
+                  <img src={p.img} alt={p.name} />
+                  <h3>{p.name}</h3>
+                  <p>{p.price}</p>
+                  <p>{p.short}</p>
+                </div>
+              ))}
+            </div>
+
+            {selected && (
+              <div className="overlay">
+                <div className="popup">
+                  <button className="close" onClick={() => setSelected(null)}>✖</button>
+                  <img src={selected.img} alt={selected.name} />
+                  <h3>{selected.name}</h3>
+                  <p><b>{selected.price}</b></p>
+                  <p>{selected.full}</p>
+                </div>
+              </div>
+            )}
+          </div>
+        );
+      }
+
+      ReactDOM.createRoot(document.getElementById("root")).render(<ProductList />);
+    </script>
+  </body>
+</html>
